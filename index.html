@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Examen Synthèse - Pharmacologie</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #0066cc;
+            --primary-light: #3399ff;
+            --primary-dark: #0052a3;
+            --accent-color: #00cc99;
+            --background-color: #0f1419;
+            --surface-color: #1a1f2e;
+            --surface-color-light: #252d3d;
+            --text-color: #e8eef5;
+            --text-color-secondary: #a8b2c1;
+            --correct-color: #00cc99;
+            --incorrect-color: #ff6b6b;
+            --warning-color: #ffa500;
+            --border-color: #2d3548;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --card-radius: 16px;
+            --button-radius: 12px;
+        }
+
+        .light-mode {
+            --background-color: #f8f9fb;
+            --surface-color: #ffffff;
+            --surface-color-light: #f5f7fa;
+            --text-color: #1a1f2e;
+            --text-color-secondary: #6c7280;
+            --border-color: #e5e7eb;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--background-color);
+            color: var(--text-color);
+            padding: 0;
+            transition: var(--transition);
+            line-height: 1.6;
+            min-height: 100vh;
+            background-image: radial-gradient(circle at 20% 50%, rgba(0, 102, 204, 0.1) 0%, transparent 50%),
+                             radial-gradient(circle at 80% 80%, rgba(0, 204, 153, 0.05) 0%, transparent 50%);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem 1rem;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            color: white;
+            margin: 0;
+        }
+
+        .theme-toggle {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.5rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: scale(1.1);
+        }
+
+        .quiz-container {
+            display: none;
+        }
+
+        .quiz-container.active {
+            display: block;
+        }
+
+        .question-card {
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            padding: 2.5rem;
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--primary-color);
+            animation: slideIn 0.4s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+        }
+
+        .question-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            color: var(--text-color);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .question-type {
+            display: inline-block;
+            background: rgba(0, 102, 204, 0.1);
+            color: var(--primary-color);
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .option {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 1.25rem;
+            background: var(--surface-color-light);
+            border: 2px solid var(--border-color);
+            border-radius: var(--button-radius);
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .option:hover {
+            border-color: var(--primary-light);
+            transform: translateX(5px);
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.15);
+        }
+
+        .option input[type="radio"],
+        .option input[type="checkbox"] {
+            margin-top: 2px;
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .option.selected {
+            background: rgba(0, 102, 204, 0.1);
+            border-color: var(--primary-color);
+        }
+
+        .option.correct {
+            background: rgba(0, 204, 153, 0.1);
+            border-color: var(--correct-color);
+        }
+
+        .option.incorrect {
+            background: rgba(255, 107, 107, 0.1);
+            border-color: var(--incorrect-color);
+        }
+
+        .option-text {
+            flex: 1;
+            font-size: 1rem;
+            color: var(--text-color);
+        }
+
+        .answer-section {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            background: var(--surface-color-light);
+            border-radius: var(--button-radius);
+            border-left: 4px solid var(--accent-color);
+            display: none;
+        }
+
+        .answer-section.visible {
+            display: block;
+            animation: slideUp 0.4s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .answer-header {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .answer-header.correct {
+            color: var(--correct-color);
+        }
+
+        .answer-header.incorrect {
+            color: var(--incorrect-color);
+        }
+
+        .answer-icon {
+            font-size: 1.3rem;
+        }
+
+        .answer-content {
+            color: var(--text-color-secondary);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        .explanation {
+            margin-top: 1.5rem;
+            padding: 1.25rem;
+            background: rgba(0, 102, 204, 0.05);
+            border-radius: 8px;
+            border-left: 3px solid var(--primary-light);
+        }
+
+        .explanation-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .explanation-text {
+            color: var(--text-color-secondary);
+            line-height: 1.8;
+        }
+
+        .key-points {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            background: rgba(0, 204, 153, 0.05);
+            border-radius: 8px;
+        }
+
+        .key-points-title {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 0.75rem;
+        }
+
+        .key-points ul {
+            margin-left: 1.25rem;
+            color: var(--text-color-secondary);
+            list-style-type: none;
+        }
+
+        .key-points li {
+            margin-bottom: 0.5rem;
+            position: relative;
+            padding-left: 1rem;
+        }
+
+        .key-points li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2rem;
+            border: none;
+            border-radius: var(--button-radius);
+            font-size: 1rem;
+            font-weight: 600;
+            font-family: 'Montserrat', sans-serif;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 102, 204, 0.3);
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0, 102, 204, 0.4);
+        }
+
+        .btn-secondary {
+            background: var(--surface-color-light);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--primary-light);
+            color: var(--primary-light);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar-container {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-color-light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-color), var(--accent-color));
+            border-radius: 4px;
+            transition: width 0.5s ease;
+        }
+
+        .progress-text {
+            text-align: center;
+            color: var(--text-color-secondary);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+
+        .start-screen {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--primary-color);
+        }
+
+        .start-screen.active {
+            display: block;
+        }
+
+        .start-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .start-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .start-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-color-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.8;
+        }
+
+        .quiz-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+            margin-bottom: 2rem;
+        }
+
+        .info-item {
+            background: var(--surface-color-light);
+            padding: 1.5rem;
+            border-radius: var(--button-radius);
+            border-left: 4px solid var(--primary-light);
+        }
+
+        .info-item-number {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .info-item-label {
+            color: var(--text-color-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+
+        .results-screen {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: var(--surface-color);
+            border-radius: var(--card-radius);
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent-color);
+            display: none;
+        }
+
+        .results-screen.active {
+            display: block;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .results-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .results-title {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .score-display {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 4rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin: 2rem 0;
+        }
+
+        .results-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .stat-box {
+            background: var(--surface-color-light);
+            padding: 1.5rem;
+            border-radius: var(--button-radius);
+        }
+
+        .stat-value {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-value.correct {
+            color: var(--correct-color);
+        }
+
+        .stat-value.incorrect {
+            color: var(--incorrect-color);
+        }
+
+        .stat-label {
+            color: var(--text-color-secondary);
+            font-size: 0.9rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-color-secondary);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 1rem;
+                margin-bottom: 2rem;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .question-card {
+                padding: 1.5rem;
+            }
+
+            .start-title {
+                font-size: 2rem;
+            }
+
+            .navigation {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .score-display {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📚 Pharmacologie</h1>
+            <button class="theme-toggle" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+        </div>
+
+        <!-- Start Screen -->
+        <div class="start-screen active" id="startScreen">
+            <div class="start-icon">💊</div>
+            <h2 class="start-title">Examen de Synthèse</h2>
+            <p class="start-subtitle">
+                Testez vos connaissances en pharmacologie avec cet examen complet couvrant tous les concepts fondamentaux : notions de base, sources des principes actifs, pharmacocinétique et pharmacodynamique.
+            </p>
+            <div class="quiz-info">
+                <div class="info-item">
+                    <div class="info-item-number">20</div>
+                    <div class="info-item-label">Questions</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-number">QCM</div>
+                    <div class="info-item-label">Format mixte</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-item-number">∞</div>
+                    <div class="info-item-label">Temps illimité</div>
+                </div>
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">Commencer l'examen →</button>
+        </div>
+
+        <!-- Quiz Container -->
+        <div class="quiz-container" id="quizContainer">
+            <div class="progress-text">Question <span id="currentQuestion">1</span> sur <span id="totalQuestions">20</span></div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar" style="width: 0%"></div>
+            </div>
+
+            <div id="questionsContainer"></div>
+
+            <div class="navigation">
+                <button class="btn btn-secondary" id="prevBtn" onclick="previousQuestion()" disabled>← Précédent</button>
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()">Suivant →</button>
+                <button class="btn btn-primary" id="submitBtn" onclick="submitQuiz()" style="display:none; background: linear-gradient(135deg, var(--accent-color), #00aa88);">Soumettre ✓</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div class="results-screen" id="resultsScreen">
+            <div class="results-icon">🎉</div>
+            <h2 class="results-title">Résultats</h2>
+            <div class="score-display" id="scoreDisplay">0/20</div>
+            <p style="color: var(--text-color-secondary); margin-bottom: 2rem;">Excellente performance ! Continuez vos révisions.</p>
+            
+            <div class="results-stats">
+                <div class="stat-box">
+                    <div class="stat-value correct" id="correctCount">0</div>
+                    <div class="stat-label">Correctes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value incorrect" id="incorrectCount">0</div>
+                    <div class="stat-label">Incorrectes</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-value" style="color: var(--primary-light);" id="percentageDisplay">0%</div>
+                    <div class="stat-label">Pourcentage</div>
+                </div>
+            </div>
+
+            <button class="btn btn-primary" onclick="restartQuiz()" style="margin-top: 2rem;">Recommencer l'examen</button>
+        </div>
+
+        <footer>
+            <p>Examen de synthèse basé sur les cours de pharmacologie 2024-2026</p>
+            <p>Réviser régulièrement pour une meilleure rétention des connaissances</p>
+        </footer>
+    </div>
+
+    <script>
+        const quizData = [
+            {
+                id: 1,
+                title: "Notions de base et branches de la pharmacie",
+                question: "Concernant les notions de base et les branches de la pharmacie, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "La pharmacie galénique est la science qui étudie l'origine naturelle (végétale ou animale) des principes actifs.", correct: false },
+                    { text: "La pharmacodynamique étudie l'effet du médicament sur l'organisme.", correct: true },
+                    { text: "La pharmacocinétique analyse le devenir du principe actif dans l'organisme selon le processus chronologique ADME.", correct: true },
+                    { text: "DCI signifie Dénomination Commerciale Internationale.", correct: false }
+                ],
+                explanation: "La pharmacocinétique est l'étude du devenir d'un principe actif dans l'organisme (processus ADME : Absorption, Distribution, Métabolisme, Élimination). La pharmacodynamique étudie les effets du médicament sur l'organisme et son site d'action. La pharmacie galénique est en réalité la science qui étudie la formulation et la présentation des médicaments. DCI signifie Dénomination Commune Internationale.",
+                keyPoints: [
+                    "Pharmacocinétique = devenir du médicament dans l'organisme",
+                    "Pharmacodynamique = effet du médicament sur l'organisme",
+                    "Processus ADME crucial pour l'administration des médicaments"
+                ]
+            },
+            {
+                id: 2,
+                title: "Composition du médicament",
+                question: "Concernant la composition du médicament, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Un médicament sert uniquement à traiter ou guérir une maladie déclarée.", correct: false },
+                    { text: "L'excipient est un composant obligatoire qui doit posséder une activité pharmacologique propre.", correct: false },
+                    { text: "La forme galénique correspond à l'aspect physique final sous lequel le médicament est administré.", correct: true },
+                    { text: "Un adjuvant est une substance qui s'ajoute au principe actif pour augmenter ou compléter son action thérapeutique.", correct: true }
+                ],
+                explanation: "L'excipient n'a pas d'activité pharmacologique propre et est inerte. Un médicament peut aussi être préventif (vaccins) ou diagnostique. La forme galénique (comprimé, inhalation, injection) est déterminante pour l'absorption et l'efficacité. L'adjuvant augmente l'efficacité du principe actif.",
+                keyPoints: [
+                    "Excipient = substance inerte sans activité pharmacologique",
+                    "Forme galénique = présentation du médicament",
+                    "Adjuvant = potentialise l'action du principe actif"
+                ]
+            },
+            {
+                id: 3,
+                title: "Sources des principes actifs",
+                question: "Concernant les sources des principes actifs et les médicaments génériques, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "La morphine et la quinine sont des alcaloïdes d'origine végétale.", correct: true },
+                    { text: "L'insuline et l'héparine sont des principes actifs d'origine minérale.", correct: false },
+                    { text: "Un médicament générique doit obligatoirement prouver sa bioéquivalence par rapport au médicament princeps de référence.", correct: true },
+                    { text: "Les médicaments génériques sont généralement plus chers car ils intègrent les frais de la recherche fondamentale initiale.", correct: false }
+                ],
+                explanation: "La morphine et la quinine sont effectivement des alcaloïdes naturels. L'insuline et l'héparine sont d'origine biologique (pancréas et anticoagulant), pas minérale. La bioéquivalence est obligatoire pour les génériques. Les génériques sont moins chers car ils évitent les frais de recherche et développement initial.",
+                keyPoints: [
+                    "Alcaloïdes = principes actifs d'origine végétale",
+                    "Bioéquivalence = condition sine qua non pour les génériques",
+                    "Génériques = moins chers, même efficacité que le princeps"
+                ]
+            },
+            {
+                id: 4,
+                title: "Législation sur les médicaments",
+                question: "Selon la législation sur les médicaments, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "La DCI est le nom générique du médicament reconnu internationalement.", correct: true },
+                    { text: "Le nom commercial est l'appellation scientifique de la molécule active.", correct: false },
+                    { text: "Un médicament peut avoir plusieurs dénominations commerciales selon le pays et le laboratoire.", correct: true },
+                    { text: "Tous les médicaments doivent obligatoirement contenir des excipients.", correct: false }
+                ],
+                explanation: "La DCI (Dénomination Commune Internationale) est effectivement le nom générique. Le nom commercial est propriétaire au laboratoire. Oui, un même médicament peut avoir plusieurs noms commerciaux. Techniquement, un médicament pourrait être constitué d'un seul principe actif sans excipient (rare en pratique).",
+                keyPoints: [
+                    "DCI = nom générique international",
+                    "Nom commercial = propriétaire du laboratoire",
+                    "Dénominations multiples selon les pays"
+                ]
+            },
+            {
+                id: 5,
+                title: "Définition de la pharmacocinétique",
+                question: "La pharmacocinétique correspond à :",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "L'étude des effets du médicament sur l'organisme.", correct: false },
+                    { text: "L'étude du devenir d'un principe actif dans l'organisme selon le processus ADME.", correct: true },
+                    { text: "La science qui étudie l'interaction entre la drogue et les récepteurs.", correct: false },
+                    { text: "L'ensemble des transformations enzymatiques d'une molécule.", correct: false }
+                ],
+                explanation: "La pharmacocinétique (du grec kinesis = mouvement) étudie le mouvement du médicament dans l'organisme à travers les 4 phases ADME. Elle répond à la question : 'Que fait l'organisme au médicament?'",
+                keyPoints: [
+                    "Pharmacocinétique = mouvement du médicament",
+                    "Processus ADME = Absorption, Distribution, Métabolisme, Élimination",
+                    "Paramètres clés : biodisponibilité, Vd, Cl, t1/2"
+                ]
+            },
+            {
+                id: 6,
+                title: "Absorption et biodisponibilité",
+                question: "Concernant l'absorption et la biodisponibilité, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "La voie intraveineuse supprime la phase d'absorption avec une biodisponibilité de 100%.", correct: true },
+                    { text: "La biodisponibilité représente la fraction du médicament qui atteint la circulation systémique.", correct: true },
+                    { text: "L'absorption est plus importante avec les molécules de grande taille.", correct: false },
+                    { text: "La liposolubilité est nécessaire pour traverser les membranes cellulaires.", correct: true }
+                ],
+                explanation: "La biodisponibilité (F) mesure la quantité et la vitesse d'arrivée du médicament en circulation générale. IV = 100%. Les petites molécules se diffusent mieux que les grandes. La liposolubilité est essentielle pour traverser les membranes lipidiques.",
+                keyPoints: [
+                    "Biodisponibilité = fraction du médicament qui atteint la circulation",
+                    "Voie IV = biodisponibilité 100%",
+                    "Petites molécules diffusent mieux que grandes molécules"
+                ]
+            },
+            {
+                id: 7,
+                title: "Mécanismes de diffusion",
+                question: "Quel mécanisme de diffusion cellulaire nécessite une dépense d'énergie (ATP) ?",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "La diffusion passive simple.", correct: false },
+                    { text: "La diffusion facilitée.", correct: false },
+                    { text: "Le transport actif.", correct: true },
+                    { text: "La filtration.", correct: false }
+                ],
+                explanation: "Le transport actif est le seul mécanisme consommateur d'ATP. Il permet le passage du médicament CONTRE le gradient de concentration. La diffusion passive et facilitée suivent le gradient. La filtration dépend d'une différence de pression, pas d'ATP.",
+                keyPoints: [
+                    "Transport actif = consomme ATP",
+                    "Permet passage contre le gradient",
+                    "Saturabilité et compétition possibles"
+                ]
+            },
+            {
+                id: 8,
+                title: "État d'ionisation du médicament",
+                question: "Concernant l'état d'ionisation des médicaments, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Seule la forme ionisée franchit les membranes cellulaires.", correct: false },
+                    { text: "Seule la forme non ionisée franchit les membranes cellulaires.", correct: true },
+                    { text: "La fraction non ionisée dépend du pKa du médicament et du pH du milieu.", correct: true },
+                    { text: "L'équation de Henderson-Hasselbach permet de déterminer la fraction non ionisée.", correct: true }
+                ],
+                explanation: "La forme non ionisée (liposoluble) traverse les membranes. La forme ionisée (hydrosoluble) ne peut pas franchir les barrières lipidiques. Henderson-Hasselbach établit la relation entre pH, pKa et ionisation.",
+                keyPoints: [
+                    "Forme non ionisée = lipophile, traverse les membranes",
+                    "Forme ionisée = hydrophile, ne traverse pas",
+                    "Henderson-Hasselbach = relation pH-pKa-ionisation"
+                ]
+            },
+            {
+                id: 9,
+                title: "Distribution du médicament",
+                question: "La distribution du médicament comprend :",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Le transport sanguin (phase plasmatique).", correct: true },
+                    { text: "La diffusion tissulaire vers les organes cibles.", correct: true },
+                    { text: "L'inactivation enzymatique du médicament.", correct: false },
+                    { text: "L'élimination par voies rénale et biliaire.", correct: false }
+                ],
+                explanation: "La distribution comprend deux étapes : le transport plasmatique et la diffusion tissulaire. L'inactivation est du métabolisme, pas de la distribution. L'élimination est une phase distincte de l'ADME.",
+                keyPoints: [
+                    "Distribution = transport plasmatique + diffusion tissulaire",
+                    "Volume de distribution (Vd) = capacité de distribution",
+                    "Affinité des tissus pour le médicament"
+                ]
+            },
+            {
+                id: 10,
+                title: "Métabolisme des médicaments",
+                question: "Concernant le métabolisme (biotransformation) des médicaments, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Le foie est le principal site de métabolisme des médicaments.", correct: true },
+                    { text: "Les réactions du métabolisme conduisent toujours à l'inactivation du médicament.", correct: false },
+                    { text: "Les prodrogues sont inactives et doivent être métabolisées pour devenir actives.", correct: true },
+                    { text: "Seules les réactions de phase I existent pour la biotransformation.", correct: false }
+                ],
+                explanation: "Le foie contient les enzymes du métabolisme. Certains métabolites restent actifs (pro-drugs, métabolites réactifs). Les prodrogues sont des médicaments inactifs convertis en métabolites actifs. Il existe deux phases : Phase I (oxydation, réduction, hydrolyse) et Phase II (conjugaison).",
+                keyPoints: [
+                    "Foie = principal site de métabolisme",
+                    "Phases I et II du métabolisme",
+                    "Pro-drugs = inactifs devenant actifs après métabolisme"
+                ]
+            },
+            {
+                id: 11,
+                title: "Réactions de Phase I",
+                question: "Les réactions de Phase I du métabolisme comprennent principalement :",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "L'oxydation, la réduction et l'hydrolyse.", correct: true },
+                    { text: "La conjugaison uniquement.", correct: false },
+                    { text: "L'élimination rénale et biliaire.", correct: false },
+                    { text: "La filtration glomérulaire.", correct: false }
+                ],
+                explanation: "Les réactions de Phase I (microsomes hépatiques, cytochrome P450) modifient la structure du médicament par oxydation, réduction ou hydrolyse. La conjugaison est la Phase II. L'élimination est une phase distincte.",
+                keyPoints: [
+                    "Phase I = oxydation, réduction, hydrolyse",
+                    "Microsomes hépatiques = site principal",
+                    "Cytochrome P450 = enzyme clé de l'oxydation"
+                ]
+            },
+            {
+                id: 12,
+                title: "Réactions de Phase II",
+                question: "Les réactions de Phase II du métabolisme aboutissent à :",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "La formation de substances ionisées lipophiles.", correct: false },
+                    { text: "La formation de substances conjuguées, hydrosolubles et facilement éliminées.", correct: true },
+                    { text: "L'oxydation complète du médicament.", correct: false },
+                    { text: "L'activation des pro-drugs.", correct: false }
+                ],
+                explanation: "La Phase II de conjugaison produit des substances conjuguées hydrosolubles facilement éliminables par urines, bile, sueur ou salive. Cela prépare l'élimination du médicament.",
+                keyPoints: [
+                    "Phase II = conjugaison",
+                    "Produit des substances hydrosolubles",
+                    "Facilite l'élimination du médicament"
+                ]
+            },
+            {
+                id: 13,
+                title: "Facteurs du métabolisme",
+                question: "Quelle(s) affirmation(s) concernant les facteurs de variation du métabolisme est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "L'âge n'influence pas le métabolisme des médicaments.", correct: false },
+                    { text: "L'immaturité enzymatique chez le nouveau-né ralentit le métabolisme.", correct: true },
+                    { text: "L'alcool et le tabac peuvent modifier l'activité métabolique.", correct: true },
+                    { text: "Les facteurs génétiques n'influencent pas la capacité de métabolisation.", correct: false }
+                ],
+                explanation: "L'âge est déterminant : nouveau-nés ont une immaturité enzymatique, personnes âgées ont une activité réduite. Alcool, tabac et alimentation sont des facteurs environnementaux majeurs. Les facteurs génétiques créent des phénotypes de métaboliseurs (lents, rapides).",
+                keyPoints: [
+                    "Âge = facteur crucial de variation",
+                    "Facteurs environnementaux = alcool, tabac, alimentation",
+                    "Métaboliseurs lents vs rapides = facteur génétique"
+                ]
+            },
+            {
+                id: 14,
+                title: "Élimination rénale",
+                question: "L'élimination rénale des médicaments comprend :",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "La filtration glomérulaire uniquement.", correct: false },
+                    { text: "La filtration glomérulaire, la sécrétion tubulaire et la réabsorption tubulaire.", correct: true },
+                    { text: "L'hydrosolubilité est une condition essentielle.", correct: true },
+                    { text: "Tous les médicaments ionisés sont automatiquement filtrés.", correct: false }
+                ],
+                explanation: "L'élimination rénale utilise 3 mécanismes : filtration (passif), sécrétion (actif) et réabsorption (passif/actif). L'hydrosolubilité est obligatoire. Les molécules hautement protéiques ne sont pas filtrées malgré l'ionisation.",
+                keyPoints: [
+                    "Trois mécanismes d'élimination rénale",
+                    "Hydrosolubilité = condition sine qua non",
+                    "Sécrétion tubulaire = transport actif possible"
+                ]
+            },
+            {
+                id: 15,
+                title: "Élimination biliaire",
+                question: "Concernant l'élimination biliaire des médicaments, quelle(s) affirmation(s) est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Le médicament est éliminé par le foie dans la bile de manière passive ou après métabolisation.", correct: true },
+                    { text: "La sécrétion biliaire peut être un processus actif avec consommation d'ATP.", correct: true },
+                    { text: "Le cycle entéro-hépatique prolonge la présence du médicament dans l'organisme.", correct: true },
+                    { text: "Les métabolites biliaires ne subissent jamais de dégradation dans l'intestin.", correct: false }
+                ],
+                explanation: "L'élimination biliaire est hépati-dépendante. Les métabolites retournent à l'intestin via la bile et peuvent subir le cycle entéro-hépatique. La sécrétion est partiellement active avec transporteurs saturables. Les enzymes intestinales dégradent certains métabolites.",
+                keyPoints: [
+                    "Élimination biliaire = hépati-dépendante",
+                    "Cycle entéro-hépatique = réabsorption intestinale",
+                    "Transporteurs biliaires = saturables"
+                ]
+            },
+            {
+                id: 16,
+                title: "Concept de clairance",
+                question: "La clairance (Cl) est définie comme :",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "La quantité absolue d'un médicament éliminée par jour.", correct: false },
+                    { text: "Le volume de plasma totalement épuré de médicament par unité de temps.", correct: true },
+                    { text: "La demi-vie d'élimination du médicament.", correct: false },
+                    { text: "La concentration maximale du médicament dans le sang.", correct: false }
+                ],
+                explanation: "La clairance (en mL/min) est la capacité de l'organisme à éliminer un médicament - c'est un volume conceptuel de plasma complètement épuré par unité de temps. Clairance totale = Cl rénale + Cl hépatique + Cl autres.",
+                keyPoints: [
+                    "Clairance = volume plasma épuré/unité temps",
+                    "Unité : mL/min",
+                    "Clairance totale = somme des clairances organiques"
+                ]
+            },
+            {
+                id: 17,
+                title: "Demi-vie d'élimination",
+                question: "La demi-vie d'élimination (t½) est :",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "Le temps pour éliminer la moitié de la dose administrée.", correct: true },
+                    { text: "Le temps d'action maximal du médicament.", correct: false },
+                    { text: "La durée pendant laquelle le médicament reste dans le corps.", correct: false },
+                    { text: "L'intervalle entre deux prises de médicament.", correct: false }
+                ],
+                explanation: "t½ = temps pour que la concentration sanguine diminue de moitié après atteinte de l'équilibre de distribution. Classification : Courte < 4h, Moyenne 4-12h, Longue > 12h. t½ dépend de Cl et Vd.",
+                keyPoints: [
+                    "t½ = réduction de 50% de la concentration",
+                    "Classification : courte, moyenne, longue",
+                    "t½ dépend de Clairance et Volume de distribution"
+                ]
+            },
+            {
+                id: 18,
+                title: "Pharmacodynamie définition",
+                question: "La pharmacodynamie est :",
+                type: "QCM - Une seule réponse",
+                options: [
+                    { text: "L'étude du devenir du médicament dans l'organisme selon ADME.", correct: false },
+                    { text: "L'étude des effets des médicaments sur l'organisme et leur mécanisme d'action au niveau moléculaire.", correct: true },
+                    { text: "La transformation enzymatique des molécules actives.", correct: false },
+                    { text: "L'étude des interactions entre médicaments dans le plasma.", correct: false }
+                ],
+                explanation: "La pharmacodynamie répond à 'Que fait le médicament à l'organisme?' Elle étudie l'interaction médicament-récepteur et les effets physiologiques résultants. Site d'action : récepteurs, enzymes, protéines, canaux ioniques.",
+                keyPoints: [
+                    "Pharmacodynamie = effets du médicament sur l'organisme",
+                    "Interaction médicament-récepteur",
+                    "Relation dose-effet"
+                ]
+            },
+            {
+                id: 19,
+                title: "Types d'action des médicaments",
+                question: "Quelle(s) affirmation(s) concernant les types d'action des médicaments est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Les actions non spécifiques dépendent de propriétés physico-chimiques du médicament.", correct: true },
+                    { text: "Les actions spécifiques résultent d'une interaction forte et sélective avec une macromolécule protéique.", correct: true },
+                    { text: "Un antiacide (ex: MAALOX) agit par action non spécifique.", correct: true },
+                    { text: "Toutes les actions de médicament sont obligatoirement spécifiques.", correct: false }
+                ],
+                explanation: "Actions non spécifiques = basées sur propriétés physicochimiques (ex: antiacides neutralisent H+ chimiquement). Actions spécifiques = liaison récepteur-ligand hautement sélective. Beaucoup de médicaments combinent les deux types d'action.",
+                keyPoints: [
+                    "Action non spécifique = propriétés physicochimiques",
+                    "Action spécifique = liaison récepteur-ligand",
+                    "Antiacides = exemple classique d'action non spécifique"
+                ]
+            },
+            {
+                id: 20,
+                title: "Récepteurs et ligands",
+                question: "Quelle(s) affirmation(s) concernant les récepteurs et ligands est/sont correcte(s) ?",
+                type: "QCM - Plusieurs réponses",
+                options: [
+                    { text: "Les récepteurs sont des protéines membranaires ou intracellulaires capables de reconnaître les ligands.", correct: true },
+                    { text: "Un ligand peut être une molécule endogène ou exogène capable de se fixer sur un récepteur.", correct: true },
+                    { text: "Les agonistes activent le récepteur tandis que les antagonistes le bloquent.", correct: true },
+                    { text: "L'affinité du médicament pour le récepteur est indépendante de la structure chimique.", correct: false }
+                ],
+                explanation: "Les récepteurs sont protéines reconnaissant ligands spécifiquement. Ligands = molécules exogènes ou endogènes. Agonistes = activent récepteurs, antagonistes = les bloquent. L'affinité dépend étroitement de la structure chimique et des interactions moléculaires.",
+                keyPoints: [
+                    "Récepteurs = protéines de reconnaissance",
+                    "Agonistes vs antagonistes = activation vs blocage",
+                    "Affinité dépend de la structure chimique"
+                ]
+            }
+        ];
+
+        let currentQuestion = 0;
+        let answers = {};
+        let quizStarted = false;
+
+        function renderQuestion() {
+            const container = document.getElementById('questionsContainer');
+            container.innerHTML = '';
+
+            const q = quizData[currentQuestion];
+            const answerHTML = `
+                <div class="question-card">
+                    <div class="question-header">
+                        <div class="question-number">${q.id}</div>
+                        <div class="question-title">Question ${q.id}</div>
+                    </div>
+                    <div class="question-type">${q.type}</div>
+                    <div class="question-text">${q.question}</div>
+                    <div class="options-container">
+                        ${q.options.map((opt, idx) => {
+                            const inputType = q.type.includes('Plusieurs') ? 'checkbox' : 'radio';
+                            const isChecked = (answers[q.id] || []).includes(idx);
+                            return `
+                                <label class="option ${isChecked ? 'selected' : ''}">
+                                    <input type="${inputType}" name="q${q.id}" value="${idx}" 
+                                        ${isChecked ? 'checked' : ''} 
+                                        onchange="updateAnswer(${q.id}, ${idx}, '${inputType}')">
+                                    <span class="option-text">${opt.text}</span>
+                                </label>
+                            `;
+                        }).join('')}
+                    </div>
+                    <div class="answer-section" id="answer-${q.id}">
+                        <div class="answer-header">
+                            <span class="answer-icon">💡</span>
+                            <span>Réponse et Explication</span>
+                        </div>
+                        <div class="answer-content">
+                            <div class="explanation">
+                                <div class="explanation-title">Explication détaillée</div>
+                                <div class="explanation-text">${q.explanation}</div>
+                            </div>
+                            <div class="key-points">
+                                <div class="key-points-title">Points clés à retenir</div>
+                                <ul>
+                                    ${q.keyPoints.map(point => `<li>${point}</li>`).join('')}
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            container.innerHTML = answerHTML;
+            updateProgress();
+            updateButtons();
+        }
+
+        function updateAnswer(questionId, optionIndex, inputType) {
+            if (inputType === 'checkbox') {
+                if (!answers[questionId]) answers[questionId] = [];
+                const idx = answers[questionId].indexOf(optionIndex);
+                if (idx > -1) {
+                    answers[questionId].splice(idx, 1);
+                } else {
+                    answers[questionId].push(optionIndex);
+                }
+            } else {
+                answers[questionId] = [optionIndex];
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                renderQuestion();
+                document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function previousQuestion() {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                renderQuestion();
+                document.querySelector('.question-card').scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        function updateButtons() {
+            const prevBtn = document.getElementById('prevBtn');
+            const nextBtn = document.getElementById('nextBtn');
+            const submitBtn = document.getElementById('submitBtn');
+
+            prevBtn.disabled = currentQuestion === 0;
+
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.style.display = 'none';
+                submitBtn.style.display = 'flex';
+            } else {
+                nextBtn.style.display = 'flex';
+                submitBtn.style.display = 'none';
+            }
+        }
+
+        function updateProgress() {
+            const progress = ((currentQuestion + 1) / quizData.length) * 100;
+            document.getElementById('progressBar').style.width = progress + '%';
+            document.getElementById('currentQuestion').textContent = currentQuestion + 1;
+        }
+
+        function startQuiz() {
+            quizStarted = true;
+            document.getElementById('startScreen').classList.remove('active');
+            document.getElementById('quizContainer').classList.add('active');
+            renderQuestion();
+        }
+
+        function submitQuiz() {
+            let correct = 0;
+            let incorrect = 0;
+
+            quizData.forEach(q => {
+                const userAnswers = answers[q.id] || [];
+                const correctAnswers = q.options
+                    .map((opt, idx) => opt.correct ? idx : -1)
+                    .filter(idx => idx !== -1);
+
+                const isCorrect = userAnswers.length === correctAnswers.length &&
+                    userAnswers.every(ans => correctAnswers.includes(ans));
+
+                if (isCorrect) {
+                    correct++;
+                } else {
+                    incorrect++;
+                }
+            });
+
+            const percentage = Math.round((correct / quizData.length) * 100);
+
+            document.getElementById('quizContainer').classList.remove('active');
+            document.getElementById('resultsScreen').classList.add('active');
+            document.getElementById('scoreDisplay').textContent = `${correct}/${quizData.length}`;
+            document.getElementById('correctCount').textContent = correct;
+            document.getElementById('incorrectCount').textContent = incorrect;
+            document.getElementById('percentageDisplay').textContent = `${percentage}%`;
+
+            document.querySelector('.results-screen').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function restartQuiz() {
+            currentQuestion = 0;
+            answers = {};
+            quizStarted = false;
+            document.getElementById('resultsScreen').classList.remove('active');
+            document.getElementById('startScreen').classList.add('active');
+            document.querySelector('.start-screen').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function toggleTheme() {
+            document.body.classList.toggle('light-mode');
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('light-mode') ? '🌞' : '🌙';
+        }
+
+        // Initialize
+        document.getElementById('totalQuestions').textContent = quizData.length;
+    </script>
+</body>
+</html>
